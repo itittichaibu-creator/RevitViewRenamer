@@ -22,7 +22,7 @@ namespace RevitViewRenamer_R24
             }
 
             // Create or get the ribbon panel
-            RibbonPanel panel = null;
+            RibbonPanel? panel = null;
             var panels = application.GetRibbonPanels(tabName);
             foreach (var p in panels)
             {

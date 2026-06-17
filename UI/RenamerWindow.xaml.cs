@@ -53,7 +53,7 @@ namespace RevitViewRenamer_R24.UI
 
             foreach (var v in Views)
             {
-                if (v.IsSelected)
+                if (v.IsSelected && v.OriginalName != null)
                 {
                     v.NewName = v.OriginalName.Replace(findText, replaceText);
                     v.Status = "Pending";
@@ -84,7 +84,10 @@ namespace RevitViewRenamer_R24.UI
                 {
                     try
                     {
-                        v.RevitView.Name = v.NewName;
+                        if (v.RevitView != null)
+                        {
+                            v.RevitView.Name = v.NewName;
+                        }
                         v.OriginalName = v.NewName;
                         v.Status = "Success";
                         successCount++;
