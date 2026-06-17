@@ -1,0 +1,57 @@
+<Window x:Class="RevitViewRenamer_R24.UI.RenamerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rename Views in Project" Height="500" Width="800" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Section: Find & Replace -->
+        <GroupBox Header="1. Rename Rules (Find and Replace)" Grid.Row="0" Margin="0,0,0,10" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Find:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="txtFind" Grid.Column="1" VerticalAlignment="Center"/>
+                
+                <TextBlock Text="Replace With:" Grid.Column="2" VerticalAlignment="Center" Margin="20,0,10,0"/>
+                <TextBox x:Name="txtReplace" Grid.Column="3" VerticalAlignment="Center"/>
+                
+                <Button x:Name="btnApplyPreview" Grid.Column="4" Content="Apply Preview" Width="120" Margin="20,0,0,0" Click="BtnApplyPreview_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Middle Section: DataGrid -->
+        <GroupBox Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="2. Preview &amp; Execute" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock Text="  |  Live Search Filter (Wildcard): " VerticalAlignment="Center" Margin="20,0,5,0"/>
+                    <TextBox x:Name="txtLiveFilter" Width="200" VerticalAlignment="Center" TextChanged="TxtLiveFilter_TextChanged" ToolTip="e.g. *level* or ?oor"/>
+                </StackPanel>
+            </GroupBox.Header>
+            <DataGrid x:Name="dataGridViews" AutoGenerateColumns="False" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Header="Rename?" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
+                    <DataGridTextColumn Header="Current Name" Binding="{Binding OriginalName}" Width="250" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="View Type" Binding="{Binding ViewType}" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="New Name" Binding="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" Width="250"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock x:Name="txtStatusCount" VerticalAlignment="Center" Margin="0,0,20,0" Text="0 views loaded"/>
+            <Button x:Name="btnExecute" Content="Execute Rename" Width="150" Height="30" Click="BtnExecute_Click" FontWeight="Bold" Background="#FF4CAF50" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>
