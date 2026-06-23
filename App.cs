@@ -8,7 +8,7 @@ namespace RevitViewRenamer_R24
     {
         public Result OnStartup(UIControlledApplication application)
         {
-            string tabName = "BIMTools";
+            string tabName = "MTC Tools";
             string panelName = "Tools";
 
             // Create a custom ribbon tab

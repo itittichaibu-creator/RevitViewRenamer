@@ -2,7 +2,7 @@
 <RevitAddIns>
   <AddIn Type="Application">
     <Name>Revit View Renamer App</Name>
-    <Assembly>\RevitViewRenamer_R24.dll</Assembly>
+    <Assembly>RevitViewRenamer_R24.dll</Assembly>
     <AddInId>87654321-4321-4321-4321-210987654322</AddInId>
     <FullClassName>RevitViewRenamer_R24.App</FullClassName>
     <VendorId>DEV1</VendorId>
